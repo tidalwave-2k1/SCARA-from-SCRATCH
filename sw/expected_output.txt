@@ -1,0 +1,31 @@
+
+=== SCARA kinematics on MicroBlaze (Report 3) ===
+L1 = 20.00 cm, L2 = 15.00 cm (placeholders)
+1 count = 0.3516 degrees (360 / 1024)
+
+Test 1: counts to degrees, same math as the Dec 13-19 fabric IP
+  counts 0 -> 0.00 deg, float bits 0x00000000
+  counts 256 -> 90.00 deg, float bits 0x42b40000
+  counts 512 -> 180.00 deg, float bits 0x43340000
+
+Test 2: forward kinematics (joint counts -> x, y)
+  J1 0, J2 0 -> x = 35.00, y = 0.00
+  J1 256, J2 0 -> x = 0.00, y = 35.00
+  J1 0, J2 256 -> x = 20.00, y = 15.00
+  J1 256, J2 256 -> x = -15.00, y = 20.00
+
+Test 3: inverse kinematics, then forward kinematics as a check
+  target (35.00, 0.00) elbow +: counts J1 0, J2 0 -> back at (35.00, 0.00), error 0.00 cm
+  target (35.00, 0.00) elbow -: counts J1 0, J2 0 -> back at (35.00, 0.00), error 0.00 cm
+  target (25.00, 10.00) elbow +: counts J1 991, J2 229 -> back at (24.99, 9.97), error 0.03 cm
+  target (25.00, 10.00) elbow -: counts J1 157, J2 795 -> back at (24.98, 10.01), error 0.03 cm
+  target (0.00, 30.00) elbow +: counts J1 181, J2 178 -> back at (0.02, 30.02), error 0.03 cm
+  target (0.00, 30.00) elbow -: counts J1 331, J2 846 -> back at (-0.02, 30.02), error 0.03 cm
+  target (20.00, 15.00) elbow +: counts J1 0, J2 256 -> back at (20.00, 15.00), error 0.00 cm
+  target (20.00, 15.00) elbow -: counts J1 210, J2 768 -> back at (19.98, 15.03), error 0.04 cm
+  target (-10.00, 20.00) elbow +: counts J1 215, J2 290 -> back at (-10.01, 20.01), error 0.02 cm
+  target (-10.00, 20.00) elbow -: counts J1 448, J2 734 -> back at (-9.99, 20.02), error 0.02 cm
+  target (40.00, 0.00) elbow +: unreachable
+  target (40.00, 0.00) elbow -: unreachable
+
+Done.
